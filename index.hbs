@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GALAXY PLACE SULTANGANJ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f4f6f9; color: #333; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+    
+    /* Header & Navigation */
+    header { background-color: #141e30; color: #d4af37; padding: 15px 30px; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    header h1 { font-size: 26px; letter-spacing: 1px; cursor: pointer; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 5px; }
+    nav a { color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 4px; transition: 0.3s; cursor: pointer; }
+    nav a:hover, nav a.active { background-color: #d4af37; color: #141e30; font-weight: bold; }
+
+    /* Home Banner */
+    .banner { background: linear-gradient(rgba(20, 30, 48, 0.72), rgba(20, 30, 48, 0.72)), url('/images/banner.jpeg') center/cover no-repeat; color: white; text-align: center; padding: 130px 20px; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .banner h2 { font-size: 38px; color: #d4af37; margin-bottom: 15px; }
+    .banner p { font-size: 19px; max-width: 750px; margin: 0 auto 25px auto; }
+    .banner-btn { background-color: #d4af37; color: #141e30; padding: 12px 25px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 16px; cursor: pointer; border: none; }
+    .banner-btn:hover { background-color: #e5c158; }
+
+    /* Container & Sections (Hidden by default) */
+    .container { max-width: 1100px; width: 100%; margin: 30px auto; padding: 0 20px; flex: 1; display: none; }
+    .section { background: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: none; }
+    .section-title { text-align: center; color: #141e30; font-size: 26px; margin-bottom: 20px; border-bottom: 3px solid #d4af37; display: inline-block; padding-bottom: 5px; }
+    .title-wrap { text-align: center; }
+
+    /* Booking Form */
+    .booking-box { max-width: 480px; margin: 0 auto; background: #f8f9fa; padding: 25px; border-radius: 10px; border: 1px solid #e0e0e0; }
+    .booking-box h3 { text-align: center; margin-bottom: 15px; color: #141e30; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #333; }
+    .form-group select, .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+    .btn-submit { width: 100%; background-color: #141e30; color: #d4af37; border: none; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+    .btn-submit:hover { background-color: #243b55; }
+
+    /* Live Room Status Grid */
+    .room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
+    .room-card { border-radius: 8px; padding: 15px; border: 2px solid #ddd; text-align: center; transition: 0.3s; }
+    .room-available { background-color: #e8f8f5; border-color: #2ecc71; }
+    .room-booked { background-color: #fdedec; border-color: #e74c3c; }
+    .room-card h4 { font-size: 18px; margin-bottom: 5px; color: #141e30; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; color: white; margin-bottom: 8px; }
+    .badge-green { background-color: #27ae60; }
+    .badge-red { background-color: #c0392b; }
+    .guest-info { font-size: 13px; color: #555; margin: 6px 0; }
+    .btn-checkout { background-color: #e67e22; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 13px; margin-top: 5px; }
+    .btn-checkout:hover { background-color: #d35400; }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+    .gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; border: 2px solid #eee; }
+
+    /* Footer */
+    footer { background-color: #141e30; color: white; text-align: center; padding: 15px; margin-top: auto; }
+.sliding-banner {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sliding-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: slideLeft 12s linear infinite;
+}
+
+.sliding-text:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slideLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Header & 6 Menus -->
+  <header>
+    <h1 onclick="showHome()">GALAXY PALACE</h1>
+    <nav>
+      <a onclick="showHome()" id="nav-home" class="active">Home</a>
+      <a onclick="openSection('about', this)">1. About</a>
+      <a onclick="openSection('booking-status', this)">2. Room Booking</a>
+      <a onclick="openSection('history', this)">3. History Of Sultanganj</a>
+      <a onclick="openSection('gallery', this)">4. Gallery</a>
+      <a onclick="openSection('location', this)">5. Location</a>
+      <a onclick="openSection('live-availability', this)">6. Live Room Availability</a>
+<a href="/admin/login" style="background-color: #dc2626; color: white; padding: 6px 12px; border-radius: 5px; margin-left: 10px; text-decoration: none;">Admin Login</a>
+    </nav>
+  </header>
+<div id="home-banner"style="text-align: center; padding: 60px 20px; color: white; background: linear-gradient(rgba(0, 34, 68, 0.78), rgba(0, 34, 68, 0.85)), url('/image/banner.jpg') center/cover no-repeat; border-radius: 10px;">
+  <!-- Live Status Badge -->
+  <div style="display: inline-block; background: rgba(40, 167, 69, 0.9); color: white; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; margin-bottom: 18px;">
+    🟢 Rooms Available Today — Instant Online Booking
+  </div>
+
+  <!-- Main Heading -->
+  <h1 style="font-size: 42px; margin: 0 0 12px 0; text-shadow: 2px 2px 6px rgba(0,0,0,0.6);">
+    Welcome to Galaxy Palace, Sultanganj
+  </h1>
+
+  <!-- Tagline -->
+  <p style="font-size: 18px; color: #f0f0f0; max-width: 680px; margin: 0 auto 28px auto; line-height: 1.5;">
+    Comfortable AC & Non-AC Rooms | Peaceful & Safe Stay Near Sultanganj Railway Station & Ajgaivinath Dham
+  </p>
+
+  <!-- Action Buttons -->
+  <div style="margin-bottom: 45px;">
+    <a href="#booking" onclick="showSection('booking')" style="background: #ffcc00; color: #002244; padding: 13px 28px; text-decoration: none; font-weight: bold; border-radius: 6px; font-size: 16px; margin-right: 12px; display: inline-block;">
+      🛏️ Book a Room Now
+    </a>
+    <a href="#status" onclick="showSection('status')" style="background: rgba(255,255,255,0.18); color: white; border: 1px solid white; padding: 12px 24px; text-decoration: none; font-weight: bold; border-radius: 6px; font-size: 16px; display: inline-block;">
+      📊 Check Live Availability
+    </a>
+  </div>
+
+  <!-- 3 Feature Cards -->
+  <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; max-width: 920px; margin: 0 auto;">
+    <div style="background: rgba(0, 0, 0, 0.4); padding: 20px; border-radius: 10px; width: 260px; border: 1px solid rgba(255,255,255,0.2);">
+      <h3 style="color: #ffcc00; margin: 0 0 8px 0; font-size: 18px;">❄️ 18 AC & Non-AC Rooms</h3>
+      <p style="font-size: 14px; margin: 0; color: #e0e0e0; line-height: 1.4;">Clean, spacious, and well-furnished rooms ideal for families and travelers.</p>
+    </div>
+
+    <div style="background: rgba(0, 0, 0, 0.4); padding: 20px; border-radius: 10px; width: 260px; border: 1px solid rgba(255,255,255,0.2);">
+      <h3 style="color: #ffcc00; margin: 0 0 8px 0; font-size: 18px;">📍 Prime Location</h3>
+      <p style="font-size: 14px; margin: 0; color: #e0e0e0; line-height: 1.4;">Walking distance from Sultanganj Station, Ganga Ghat & Main Market.</p>
+    </div>
+
+    <div style="background: rgba(0, 0, 0, 0.4); padding: 20px; border-radius: 10px; width: 260px; border: 1px solid rgba(255,255,255,0.2);">
+      <h3 style="color: #ffcc00; margin: 0 0 8px 0; font-size: 18px;">⚡ 24x7 Instant Booking</h3>
+      <p style="font-size: 14px; margin: 0; color: #e0e0e0; line-height: 1.4;">Easy check-in, UPI payment support, and round-the-clock reception desk.</p>
+    </div>
+  </div>
+
+</div>
+
+  <!-- Main Content Area (मेनू क्लिक करने पर ही खुलेगा) -->
+  <div id="main-container" class="container">
+
+  <!-- Section 1: About Hotel Galaxy Palace -->
+<div id="about" class="section">
+  <div class="title-wrap"><h2 class="section-title">1. About Hotel Galaxy Palace</h2></div>
+  
+  <p style="font-size: 16px; text-align: justify; line-height: 1.6;">
+    Welcome to Hotel Galaxy Palace, your premier destination for comfort, warmth, and hospitality in the heart of Sultanganj, Bhagalpur. Ideally situated near the sacred Baba Ajgaibinath Temple and the Sultanganj Railway Station, our hotel is designed to offer a peaceful, secure, and hygienic stay for pilgrims, business travelers, tourists, and families alike.
+  </p>
+
+  <p style="font-size: 16px; text-align: justify; line-height: 1.6; margin-top: 12px;">
+    Whether you are visiting during the holy month of Shravan or planning a relaxing family trip, we ensure a memorable experience with modern amenities and dedicated service.
+  </p>
+
+  <div style="margin-top: 18px; text-align: left;">
+    <h3 style="font-size: 18px; margin-bottom: 10px;">Why Choose Us?</h3>
+    <ul style="font-size: 15px; line-height: 1.8; padding-left: 20px;">
+      <li><strong>18 Well-Furnished Rooms:</strong> Choose from 9 spacious AC rooms and 9 comfortable Non-AC rooms tailored to suit every budget.</li>
+      <li><strong>Prime Location:</strong> Easy walking access to Baba Ajgaibinath Temple, the Ganga Ghat, and Sultanganj Railway Station.</li>
+      <li><strong>24/7 Essential Utilities:</strong> Uninterrupted power backup and round-the-clock clean water supply for a hassle-free stay.</li>
+      <li><strong>Safe & Hygienic Environment:</strong> Sanitized rooms, family-friendly atmosphere, and dedicated parking space.</li>
+      <li><strong>Prompt Room Service:</strong> Courteous staff available to assist you throughout your stay.</li>
+    </ul>
+  </div>
+</div>
+
+    <!-- Section 2: Room Booking Form -->
+    <div id="booking-status" class="section">
+      <div class="title-wrap"><h2 class="section-title">2. Room Booking Status (Book a New Room)</h2></div>
+      <div class="booking-box">
+        <h3>Book a new room</h3>
+        <form action="/book" method="POST" onsubmit="localStorage.setItem('openTab', 'live-availability')">
+          <div class="form-group">
+            <label for="roomId">Select Available Room:</label>
+            <select id="roomId" name="roomId" required>
+              <option value="">--Select Room --</option>
+              {{#each availableRooms}}
+                <option value="{{this.id}}">Room {{this.roomNumber}} ({{this.type}} - ₹{{this.price}})</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="guestName">Guest Full Name (Guest Name):</label>
+            <input type="text" id="guestName" name="guestName" placeholder="Enter Full Name" required>
+          </div>
+          <div class="form-group">
+            <label for="guestPhone">Mobile Number (Mobile Number):</label>
+            <input type="text" id="guestPhone" name="guestPhone" placeholder="Enter 10-digit mobile number" required>
+          </div>
+        
+<div style="margin-bottom: 15px;">
+  <label style="display: block; font-weight: bold; margin-bottom: 5px;">Check-in Date:</label>
+  <input type="date" name="checkInDate" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+</div>
+
+<div style="margin-bottom: 15px;">
+  <label style="display: block; font-weight: bold; margin-bottom: 5px;">Check-out Date:</label>
+  <input type="date" name="checkOutDate" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+</div>
+<button type="submit" class="btn-submit">Booking Confirm</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Section 3: Sultanganj History -->
+<div id="history" class="section">
+  <div class="title-wrap"><h2 class="section-title">3. History of Sultanganj</h2></div>
+  <p style="font-size: 16px; text-align: justify;">
+    Sultanganj, located in the Bhagalpur district of Bihar, is an ancient and sacred pilgrimage town of immense mythological and historical significance. Perched dramatically on a massive granite rock island in the middle of the north-flowing Uttarvahini Ganga stands the iconic Baba Ajgaibinath Temple, dedicated to Lord Shiva. According to ancient legends, this is the revered site where Sage Jahnu drank the entire Ganga river in anger after it disturbed his penance, later releasing it through his ear—giving the river its sacred name, Jahnavi. Today, Sultanganj serves as the spiritual starting point of the world-famous Shravani Mela, where millions of devotees (Kanwariyas) collect holy water from the Uttarvahini Ganga before embarking on a 105-kilometer barefoot pilgrimage to Baba Baidyanath Dham in Deoghar. Beyond its spiritual aura, Sultanganj is also celebrated globally for its rich Buddhist heritage and the discovery of the famous ancient bronze Sultanganj Buddha statue.
+  </p>
+</div>
+
+    <!-- Section 4: Gallery -->
+    <div id="gallery" class="section">
+      <div class="title-wrap"><h2 class="section-title">4.Gallery</h2></div>
+      <div class="gallery-grid">
+        <img src="/images/g1.jpeg" alt="Hotel Room 1">
+        <img src="/images/g2.jpeg" alt="Hotel Room 2">
+        <img src="/images/g3.jpeg" alt="Hotel Reception">
+      </div>
+    </div>
+
+   <!-- 5. Location & Contact Section -->
+<div id="location" class="section" style="display: none; max-width: 800px; margin: 20px auto; text-align: center; font-family: inherit;">
+    <h2>5.Location & Contact</h2>
+    
+    <!-- Address और Contact बॉक्स -->
+    <div style="background-color: #f4f4f4; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px;">
+        <p style="margin: 8px 0; font-size: 16px;">
+            <strong>Address:</strong> Galaxy Palace Rest House, Near Petrol Pump, Under Sultanganj-Deoghar Over Bridge, Sultanganj - 813213
+        </p>
+        <p style="margin: 8px 0; font-size: 16px;">
+            <strong>Contact No:</strong> +91 8709795399 | <strong>Email:</strong> hotelgalaxysultanganj@gmail.com
+        </p>
+        <p style="margin: 8px 0; font-size: 16px;">
+            Station Road, Sultanganj, Bhagalpur
+        </p>
+    </div>
+
+    <!-- Google Map बॉक्स -->
+    <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <iframe 
+            src="https://maps.google.com/maps?q=Galaxy%20Palace%20Rest%20House%20Station%20Road%20Sultanganj%20Bhagalpur&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+            width="100%" 
+            height="350" 
+            style="border:0; display: block;" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </div>
+</div>
+
+    <!-- Section 6: Live Room Availability (All 18 Rooms) -->
+    <div id="live-availability" class="section">
+      <div class="title-wrap"><h2 class="section-title">6. Live Room Availability (All 18 rooms)</h2></div>
+      <div class="room-grid">
+        {{#each rooms}}
+          <div class="room-card {{#if this.isBooked}}room-booked{{else}}room-available{{/if}}">
+            <h4>Room {{this.roomNumber}}</h4>
+            <p style="font-weight: 600; margin-bottom: 6px;">{{this.type}} | ₹{{this.price}}/रात</p>
+            
+           {{#if this.isBooked}}
+  <span class="badge booked">Booked</span>
+  <p style="color: #dc2626; font-weight: bold; margin-top: 8px;">Currently Booked</p>
+{{else}}
+  <span class="badge available">Available</span>
+  <p>Available For Booking</p>
+{{/if}}
+          </div>
+        {{/each}}
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy;2026 Hotel Galaxy Palace, Sultanganj. All rights reserved.</p>
+  </footer>
+
+  <!-- Tab Switching Script -->
+  <script>
+    function showHome() {
+      document.getElementById('home-banner').style.display = 'block';
+      document.getElementById('main-container').style.display = 'none';
+      document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      document.getElementById('nav-home').classList.add('active');
+    }
+
+    function openSection(sectionId, navElement) {
+      document.getElementById('home-banner').style.display = 'none';
+      document.getElementById('main-container').style.display = 'block';
+      document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+      document.getElementById(sectionId).style.display = 'block';
+      
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      if (navElement) navElement.classList.add('active');
+    }
+
+    // बुकिंग या चेक-आउट के बाद सीधे लाइव रूम सेक्शन खोलने के लिए
+    window.onload = function() {
+      const savedTab = localStorage.getItem('openTab');
+      if (savedTab) {
+        localStorage.removeItem('openTab');
+        const navLinks = document.querySelectorAll('nav a');
+        openSection(savedTab, navLinks[navLinks.length - 1]);
+      }
+    };
+  </script>
+
+</body>
+</html>
